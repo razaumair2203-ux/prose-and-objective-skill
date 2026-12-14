@@ -1,4 +1,4 @@
 interface:
-  display_name: "Prose & Contribution Audit"
+  display_name: "Prose and Objective Skill"
   short_description: "Check the research hook, argument and evidence"
-  default_prompt: "Use $prose-objective-audit to check what readers will understand, whether the central contribution survives revision and which edits the evidence warrants."
+  default_prompt: "Use $prose-and-objective-skill to check what readers will understand, whether the central contribution survives revision and which edits the evidence warrants."

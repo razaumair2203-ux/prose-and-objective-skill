@@ -71,6 +71,47 @@ class GuardTests(unittest.TestCase):
         self.record['required_checks'] = [item]
         self.reject('missing passed')
         item.update(status='passed',receipt='Opened the supplied workbook offline')
+        self.reject('review missing or stale')
+        self.attest(item)
+        self.check()
+
+    def attest(self, item):
+        with self.assertRaisesRegex(g.Invalid, 'reviewed_sha256=') as err:
+            self.check()
+        item['reviewed_sha256'] = str(err.exception).split('reviewed_sha256=')[-1]
+        self.assertEqual(len(item['reviewed_sha256']), 64)
+
+    def test_earlier_review_cannot_cover_reversed_claim(self):
+        self.manifest = g.snapshot(self.root, ['doc.txt','facts.txt'], required=['contribution'])
+        item = dict(name='contribution',status='passed',receipt='Reviewed the direction of effect')
+        self.record['required_checks'] = [item]
+        edit = self.edit()
+        self.attest(item)
+        self.check()
+        edit['proposed'] = 'increase error'
+        self.reject('review missing or stale')
+        edit['proposed'] = 'lower error'
+        self.check()
+
+    def test_one_stale_check_blocks_combined_edit(self):
+        self.manifest = g.snapshot(self.root, ['doc.txt','facts.txt'], required=['claim','scope'])
+        first, second = [dict(name=k,status='passed',receipt='Reviewed in fixture') for k in ('claim','scope')]
+        self.record['required_checks'] = [first, second]
+        self.attest(first)
+        second['reviewed_sha256'] = first['reviewed_sha256']
+        self.edit()
+        self.attest(first)
+        self.reject('stale for scope')
+        second['reviewed_sha256'] = first['reviewed_sha256']
+        self.check()
+
+    def test_legacy_named_checks_also_need_current_text(self):
+        self.manifest = g.snapshot(self.root, ['doc.txt','facts.txt'], required=['scope'])
+        self.manifest['version'] = 2
+        item = dict(name='scope',status='passed',receipt='Checked the example')
+        self.record['required_checks'] = [item]
+        self.reject('review missing or stale')
+        self.attest(item)
         self.check()
 
     def test_downgrade_rejected(self):

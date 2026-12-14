@@ -1,9 +1,9 @@
 ---
-name: prose-objective-audit
+name: prose-and-objective-skill
 description: Review research writing for a clear contribution, coherent flow and claims supported by evidence. Use for manuscripts, abstracts, proposals, reports and their companion materials, including comparisons across revisions. Distinguish necessary corrections from optional polish. Does not certify novelty or acceptance.
 ---
 
-# Prose & Contribution Audit
+# Prose and Objective Skill
 
 Help the intended reader understand what matters, what the author contributed and what the evidence warrants. Sound writing may need no change.
 
@@ -16,6 +16,8 @@ Help the intended reader understand what matters, what the author contributed an
 Use the request and project to identify the audience, purpose, genre, constraints, authoritative source, approved baseline and scope. A newer timestamp or shorter draft alone cannot establish which version supersedes another. If a required baseline is uncertain, report the conflict and pause dependent edits. Continue independent checks. State consequential assumptions. Ask only for missing facts that change the decision.
 
 An audit normally proposes changes. Apply them when authorized. Keep historical editions, evidence and generated files intact. Change editable sources and rebuild through the project's workflow. Review alone never authorizes publication, external messages or changes to scientific methods.
+
+On a repeat review, compare the last accepted version, the current text and the evidence. State what changed in the problem, contribution, result or limit, if anything. Reopen a settled choice only for new evidence, a changed objective or a specific defect. If the remaining differences are stylistic, stop. Keep editorial closure separate from submission readiness.
 
 ## Find the hook before polishing
 
@@ -64,7 +66,7 @@ When an explicitly independent audit or a skill comparison is requested, read [i
 
 ## Verify the combined revision
 
-Before editing, freeze the sources and verify the source-of-record mapping. Bind edits to exact spans and the frozen hash. Reconcile changed sources and regenerate proposals if necessary. Never force old offsets. Where loss of a specific identifier would matter, use an optional file-specific pin. Where a judgment must survive handoff, freeze a named check and require a receipt. The helper checks structure and edit integrity. It cannot assess reader understanding or establish truth. Never generate automatic attestations.
+For source-bound edits, freeze the originals and bind each edit to its exact span and hash. Reconcile changed inputs before staging. Pin stable identifiers only when necessary. Named review checks apply to the reviewed proposal. If it changes, recheck affected claims before renewing receipts. Never automate attestations.
 
 Reread revised paragraphs with their neighbors. Check the whole argument, definitions, symbols, cross-references, qualifiers and interactions between individually defensible edits. Compare the final opening with the approved baseline and the evidence. Account for a missing central contribution, a change in scope or an unexpected reduction in sections, figures or companion files before calling the revision complete.
 

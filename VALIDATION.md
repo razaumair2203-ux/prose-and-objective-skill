@@ -1,5 +1,11 @@
 # Validation scope
 
+## 14 December 2026 - Repeat reviews
+
+The skill was renamed Prose and Objective Skill. A repeat review should reopen a settled decision only for a material reason. The test suite reproduced an earlier gap. A review receipt could survive a change from lowering error to increasing it. With a frozen named requirement the guard now rejects that stale receipt, including on older version 2 snapshots. The helper detects changed content. It cannot decide which claim is true.
+
+Two independent readers assessed the same synthetic abstract revision and file inventory. One used this skill, the other the public [DELONG-L paper review guidance](https://github.com/DELONG-L/Academic-Paper-Skills/tree/main/paper-review) including revision closure. Both retained the approved wording, distinguished agreement from accuracy, treated a synonym as optional and required verification of a missing data row. This single exercise shows no advantage in editorial judgment. The local Python 3.12 suite ran 110 tests, with one platform skip.
+
 ## 14 December 2026 — Contribution continuity
 
 Two fresh readers received the same synthetic abstract, approved draft, evidence and file inventory. One used the revised skill and one used a plain prompt. Both identified unsupported novelty, agreement presented as accuracy, the lost workbook contribution and the missing workbook. The skill-guided response also supplied exact wording and a check before claiming availability. This single comparison showed no difference in issue detection and cannot establish editorial superiority.

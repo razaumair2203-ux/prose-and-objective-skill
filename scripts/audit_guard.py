@@ -113,7 +113,7 @@ def snapshot(root, files, artifacts=(), generated=(), evidence=(), *, keep=(), r
         require(all(nonempty(x) for x in required) and len(set(required)) == len(required),
                 'empty or duplicate review requirement')
         # Older readers must reject snapshots with obligations they cannot enforce.
-        result.update(version=2, keep=pins, required=list(required))
+        result.update(version=3 if required else 2, keep=pins, required=list(required))
     return result
 
 
@@ -168,9 +168,15 @@ def check_edit_tokens(before, after, edit):
                 'meaning change lacks mapped support evidence')
 
 
+def review_digest(manifest, proposed):
+    """Bind approval to the evidence inventory and combined text, independent of edit order."""
+    data = [manifest['sources'], manifest['required'], manifest['keep'], proposed]
+    return digest(json.dumps(data, sort_keys=True, separators=(',', ':')).encode('utf-8'))
+
+
 def validate(root, manifest, record):
-    require(manifest.get('version') in (1, 2), 'unknown snapshot version')
-    if manifest['version'] == 2:
+    require(manifest.get('version') in (1, 2, 3), 'unknown snapshot version')
+    if manifest['version'] >= 2:
         require(isinstance(manifest.get('keep'), list) and isinstance(manifest.get('required'), list)
                 and (manifest['keep'] or manifest['required']), 'missing review obligations')
         require(all(isinstance(pair, list) and len(pair) == 2 for pair in manifest['keep']),
@@ -216,7 +222,7 @@ def validate(root, manifest, record):
         check_names.append(c['name'])
         require(c.get('status') in ('passed', 'not_applicable') and nonempty(c.get('receipt')), 'required check not verified: ' + c['name'])
     require(len(set(check_names)) == len(check_names), 'duplicate required check')
-    if manifest['version'] == 2:
+    if manifest['version'] >= 2:
         for name in manifest['required']:
             require(any(c['name'] == name and c['status'] == 'passed' for c in checks),
                     'missing passed review requirement: ' + name)
@@ -265,9 +271,15 @@ def validate(root, manifest, record):
             # neighboring edits together, including newly formed tokens.
             check_edit_tokens(before, after, e)
             proposed[name] = after
-    if manifest['version'] == 2:
+    if manifest['version'] >= 2:
         for name, literal in manifest['keep']:
             require(literal in proposed[name], 'pinned text removed from ' + name + ': ' + literal)
+        if manifest['required']:
+            fingerprint = review_digest(manifest, proposed)
+            stale = [c['name'] for c in checks if c['name'] in manifest['required']
+                     and c.get('reviewed_sha256') != fingerprint]
+            require(not stale, 'review missing or stale for ' + ', '.join(stale)
+                    + '. Recheck the combined proposal before recording reviewed_sha256=' + fingerprint)
     return proposed
 
 

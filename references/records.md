@@ -12,7 +12,9 @@ For a release review, you can add these optional arguments to `snapshot`:
 
 The artifact must exist and retain its hash during review. A pin checks an exact, case-sensitive string in one original text input and again after all proposed edits. Use pins sparingly for stable filenames or identifiers. They cannot establish prominence, meaning, word boundaries or presence in rendered output. A mention in a comment can pass. Never pin a hook sentence just to preserve its wording.
 
-Each named check needs an exact name in `required_checks`, status `passed` and a nonempty receipt. Record what was opened and what matched. The program cannot verify the honesty of the receipt. An unavailable check stays unresolved and prevents staging. If the author changes the requirement, document the decision and create a fresh snapshot. Both flags are repeatable. Either selects version 2, which older helpers reject. Without them, version 1 remains the default. Keep the original snapshot and its digest under version control or equivalent protection.
+For each frozen check, use its exact name in `required_checks`. On completion, record `status` as `passed` and give a concrete `receipt`. Run `check` with the proposed edits. A missing or stale `reviewed_sha256` blocks staging and reports the digest for the combined text, source inventory and obligations. After reviewing that exact proposal, add the digest to each confirmed check and rerun `check`. Never copy a new digest automatically. If a change is unrelated, confirm the check still applies. A matching digest cannot prove the assessment is true.
+
+Unresolved checks block staging. Document authorized changes to requirements before taking a new snapshot. Both flags are repeatable. Ordinary snapshots use version 1, pins alone use version 2 and named checks use version 3. Earlier version 2 named checks also need the digest under this helper. Keep the original snapshot and its hash under version control or equivalent protection.
 
 Run these commands from the document's project root. `<skill>` is the skill directory, `PROJECT` the project root, and `WORK/run` an audit directory inside it.
 
