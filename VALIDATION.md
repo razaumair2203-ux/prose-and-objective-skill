@@ -1,5 +1,11 @@
 # Validation scope
 
+## 14 December 2026 — Contribution continuity
+
+Two fresh readers received the same synthetic abstract, approved draft, evidence and file inventory. One used the revised skill and one used a plain prompt. Both identified unsupported novelty, agreement presented as accuracy, the lost workbook contribution and the missing workbook. The skill-guided response also supplied exact wording and a check before claiming availability. This single comparison showed no difference in issue detection and cannot establish editorial superiority.
+
+The local Python 3.12 suite ran 107 tests with one platform skip. Five new tests check loss of a pinned identifier, unrelated edits, source specificity, omitted or waived checks and incompatible snapshot versions. These checks concern review integrity. A retained name and a receipt alone cannot demonstrate that the contribution is explained or usable.
+
 ## 2 December 2026: evidence status and outcome definitions
 
 The entrypoint traces central claims across document locations, checks individual rows in mixed-status tables, and distinguishes the events that make up a staged outcome. These checks build on the existing criteria for consequential wording changes: effect on the contribution, support for the exact wording, and clarity for the intended reader. The validator implementation is unchanged.

@@ -1,12 +1,10 @@
-# Prose Objective Audit
+# Prose & Contribution Audit
 
-A Codex skill for substantial manuscript, abstract, proposal and report audits. It checks what the intended reader can understand, whether claims follow from the evidence, and whether proposed edits preserve meaning. Sound writing may need no change.
+Can a reader tell what you contributed, why it matters and how to check it? This Codex skill reviews research writing from a single opening paragraph to a manuscript and its companion files. The invocation remains `$prose-objective-audit`.
 
 The skill distinguishes necessary corrections, useful improvements, optional preferences and unresolved questions. It includes a Python helper for frozen source records, exact edit spans, evidence locators and scratch staging. The helper checks edit integrity; it cannot establish scientific truth or prose quality.
 
-Reader review explicitly covers the Introduction's opening and conversational drafting residue, including private instructions presented as evidence. It preserves relevant registration, amendment, reproducibility and AI-use disclosures. Keyword matches require contextual judgment; they do not establish AI authorship or require automatic deletion.
-
-When revising a title, abstract opening or contribution statement, the skill also compares available earlier accepted versions to check whether successive qualifications obscured a supported result. Historical acceptance does not override current evidence.
+For a paragraph, ask for the smallest useful edit. For a revision, supply the approved baseline so the reviewer can catch a lost contribution as well as an exaggerated claim. For a release, include the files a reader will receive. The optional guard can preserve exact identifiers and require named checks to survive handoff.
 
 ## Install
 
@@ -54,12 +52,4 @@ These checks remain incomplete heuristics. A false meaning or support assessment
 
 ## Revision history
 
-Detailed changes, checks and limits are retained in [VALIDATION.md](VALIDATION.md). Git commits identify the public versions; no new editorial-performance claim is implied by a version update.
-
-| Version | Change and details |
-| --- | --- |
-| Latest: helper documentation consolidation | Shorter entrypoint; helper commands and detailed limits maintained in the record contract. [Validation](VALIDATION.md#14-november-2026-helper-documentation-consolidation). |
-| [0ac3a670](https://github.com/razaumair2203-ux/prose-objective-audit/commit/0ac3a670e5df98deae7edb380a0ce3ffb4ec0d8b) | Compare revised titles, abstract openings and contributions with earlier accepted versions while retaining evidence-based qualifications. [Validation](VALIDATION.md#14-november-2026-accepted-version-comparison). |
-| [d7c7408](https://github.com/razaumair2203-ux/prose-objective-audit/commit/d7c7408af381eb101402822436ecf15d3f4af029) | Introduction orientation, conversational provenance and false-alarm safeguards; standalone-summary clarification. [Validation](VALIDATION.md#14-november-2026-targeted-reader-checks). |
-| [8f9f794](https://github.com/razaumair2203-ux/prose-objective-audit/commit/8f9f794) | Paragraph inventory across line endings and staging-manifest collision protection. [Validation](VALIDATION.md#8-november-2026-paragraph-inventory-and-staging-reservation). |
-| [5001979](https://github.com/razaumair2203-ux/prose-objective-audit/commit/5001979) | Initial public skill with contextual edit safeguards. [Validation](VALIDATION.md#earlier-contextual-token-revision-6-november-2026). |
+[Validation notes](VALIDATION.md) record the evidence and limits for each revision. The [commit history](https://github.com/razaumair2203-ux/prose-objective-audit/commits/main/) preserves the exact changes.

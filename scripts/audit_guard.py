@@ -80,7 +80,7 @@ def paragraph_spans(content):
         yield start, end
 
 
-def snapshot(root, files, artifacts=(), generated=(), evidence=()):
+def snapshot(root, files, artifacts=(), generated=(), evidence=(), *, keep=(), required=()):
     records, units = {}, []
     generated = {canonical(root, x) for x in generated}
     names = [canonical(root, x) for x in [*files, *evidence, *artifacts]]
@@ -101,7 +101,20 @@ def snapshot(root, files, artifacts=(), generated=(), evidence=()):
         for start, end in paragraph_spans(content):
             units.append({'id': f'U{len(units)+1:05d}', 'source': name, 'start': start, 'end': end, 'quote': content[start:end]})
     require(bool(units), 'no nonempty text units')
-    return {'version': 1, 'sources': records, 'units': units}
+    result = {'version': 1, 'sources': records, 'units': units}
+    if keep or required:
+        pins = []
+        for path, literal in keep:
+            name = canonical(root, path)
+            require(name in names[:len(files)] and nonempty(literal), 'pin needs text source and literal')
+            require(any(u['source'] == name and literal in u['quote'] for u in units),
+                    'pinned text absent from original: ' + name)
+            pins.append([name, literal])
+        require(all(nonempty(x) for x in required) and len(set(required)) == len(required),
+                'empty or duplicate review requirement')
+        # Older readers must reject snapshots with obligations they cannot enforce.
+        result.update(version=2, keep=pins, required=list(required))
+    return result
 
 
 VALUE = r'[-+\u2212]?(?:\d+(?:,\d{3})*(?:\.\d+)?|\.\d+)(?:[eE][-+]?\d+)?'
@@ -156,7 +169,14 @@ def check_edit_tokens(before, after, edit):
 
 
 def validate(root, manifest, record):
-    require(manifest.get('version') == 1, 'unknown snapshot version')
+    require(manifest.get('version') in (1, 2), 'unknown snapshot version')
+    if manifest['version'] == 2:
+        require(isinstance(manifest.get('keep'), list) and isinstance(manifest.get('required'), list)
+                and (manifest['keep'] or manifest['required']), 'missing review obligations')
+        require(all(isinstance(pair, list) and len(pair) == 2 for pair in manifest['keep']),
+                'invalid pin')
+    else:
+        require('keep' not in manifest and 'required' not in manifest, 'unexpected review obligations')
     sources = manifest.get('sources')
     require(isinstance(sources, dict) and bool(sources), 'missing sources')
     content = {}
@@ -170,7 +190,11 @@ def validate(root, manifest, record):
             content[name] = decode_utf8(raw, name)
     # Regenerate text inventory to detect incomplete/tampered snapshot units.
     audited = [x for x in sources if sources[x]['kind'] == 'text']
-    rebuilt = snapshot(root, audited, [x for x in sources if sources[x]['kind'] == 'artifact'], [x for x in audited if sources[x].get('generated')], evidence=[x for x in sources if sources[x]['kind'] == 'evidence'])
+    rebuilt = snapshot(root, audited, [x for x in sources if sources[x]['kind'] == 'artifact'],
+                       [x for x in audited if sources[x].get('generated')],
+                       evidence=[x for x in sources if sources[x]['kind'] == 'evidence'],
+                       keep=manifest.get('keep', []), required=manifest.get('required', []))
+    require(rebuilt.get('keep') == manifest.get('keep'), 'noncanonical pin')
     require(manifest.get('units') == rebuilt['units'], 'snapshot unit inventory mismatch')
     coverage = record.get('coverage', {})
     require(isinstance(coverage, dict) and all(nonempty(coverage.get(x)) for x in ['inventory_scope', 'rendered', 'evidence', 'derived']), 'missing explicit coverage dimensions')
@@ -192,6 +216,10 @@ def validate(root, manifest, record):
         check_names.append(c['name'])
         require(c.get('status') in ('passed', 'not_applicable') and nonempty(c.get('receipt')), 'required check not verified: ' + c['name'])
     require(len(set(check_names)) == len(check_names), 'duplicate required check')
+    if manifest['version'] == 2:
+        for name in manifest['required']:
+            require(any(c['name'] == name and c['status'] == 'passed' for c in checks),
+                    'missing passed review requirement: ' + name)
     edits = record.get('edits', [])
     require(isinstance(edits, list), 'invalid edits')
     edit_ids, spans = set(), {}
@@ -237,6 +265,9 @@ def validate(root, manifest, record):
             # neighboring edits together, including newly formed tokens.
             check_edit_tokens(before, after, e)
             proposed[name] = after
+    if manifest['version'] == 2:
+        for name, literal in manifest['keep']:
+            require(literal in proposed[name], 'pinned text removed from ' + name + ': ' + literal)
     return proposed
 
 
@@ -288,6 +319,10 @@ def main():
     snap.add_argument('--artifacts', nargs='*', default=[])
     snap.add_argument('--evidence', nargs='*', default=[])
     snap.add_argument('--generated', nargs='*', default=[])
+    snap.add_argument('--keep', nargs=2, action='append', default=[], metavar=('FILE', 'LITERAL'),
+                      help='Keep an exact identifier in a named text input (repeatable)')
+    snap.add_argument('--require-check', action='append', default=[], metavar='NAME',
+                      help='Require a passed review check with a receipt (repeatable)')
     snap.add_argument('--out', required=True, type=Path)
     for name in ['check', 'stage']:
         p = sub.add_parser(name)
@@ -300,7 +335,8 @@ def main():
     try:
         root = args.root.resolve(strict=True)
         if args.cmd == 'snapshot':
-            data = snapshot(root, args.files, args.artifacts, args.generated, args.evidence)
+            data = snapshot(root, args.files, args.artifacts, args.generated, args.evidence,
+                            keep=args.keep, required=args.require_check)
             save_new(args.out, data)
             print(json.dumps({'structural_snapshot': 'created', 'units': len(data['units']), 'semantic_truth_verified_by_script': False}))
         else:

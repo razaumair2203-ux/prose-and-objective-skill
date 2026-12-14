@@ -4,6 +4,16 @@ The helper requires Python 3.12 or later and is optional for small prose tasks. 
 
 ## Commands
 
+For a release review, you can add these optional arguments to `snapshot`:
+
+```text
+--artifacts package/Atlas.xlsx --keep section.md Atlas.xlsx --require-check "Open workbook and reproduce Table 2"
+```
+
+The artifact must exist and retain its hash during review. A pin checks an exact, case-sensitive string in one original text input and again after all proposed edits. Use pins sparingly for stable filenames or identifiers. They cannot establish prominence, meaning, word boundaries or presence in rendered output. A mention in a comment can pass. Never pin a hook sentence just to preserve its wording.
+
+Each named check needs an exact name in `required_checks`, status `passed` and a nonempty receipt. Record what was opened and what matched. The program cannot verify the honesty of the receipt. An unavailable check stays unresolved and prevents staging. If the author changes the requirement, document the decision and create a fresh snapshot. Both flags are repeatable. Either selects version 2, which older helpers reject. Without them, version 1 remains the default. Keep the original snapshot and its digest under version control or equivalent protection.
+
 Run these commands from the document's project root. `<skill>` is the skill directory, `PROJECT` the project root, and `WORK/run` an audit directory inside it.
 
 ```text

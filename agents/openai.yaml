@@ -1,4 +1,4 @@
 interface:
-  display_name: "Prose Objective Audit"
-  short_description: "Audit reader clarity and evidence fidelity"
-  default_prompt: "Use $prose-objective-audit to audit this document and propose only evidence-supported improvements."
+  display_name: "Prose & Contribution Audit"
+  short_description: "Check the research hook, argument and evidence"
+  default_prompt: "Use $prose-objective-audit to check what readers will understand, whether the central contribution survives revision and which edits the evidence warrants."

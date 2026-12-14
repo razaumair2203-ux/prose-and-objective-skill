@@ -50,6 +50,34 @@ class GuardTests(unittest.TestCase):
     def test_sound_text_empty_edits_valid(self):
         self.assertEqual(self.check()['doc.txt'],self.source)
 
+    def test_pin_applies_to_combined_proposal(self):
+        self.manifest = g.snapshot(self.root, ['doc.txt','facts.txt'], keep=[('doc.txt','estimator')])
+        self.edit('estimator','method')
+        self.reject('pinned text removed')
+
+    def test_pin_allows_unrelated_edit(self):
+        self.manifest = g.snapshot(self.root, ['doc.txt','facts.txt'], keep=[('doc.txt','estimator')])
+        self.edit()
+        self.assertIn('lower error', self.check()['doc.txt'])
+
+    def test_pin_cannot_be_satisfied_in_other_source(self):
+        with self.assertRaisesRegex(g.Invalid, 'absent from original'):
+            g.snapshot(self.root, ['doc.txt','facts.txt'], keep=[('doc.txt','simulation')])
+
+    def test_frozen_check_cannot_be_dropped_or_waived(self):
+        self.manifest = g.snapshot(self.root, ['doc.txt','facts.txt'], required=['open workbook'])
+        self.reject('missing passed')
+        item = dict(name='open workbook',status='not_applicable',receipt='No workbook')
+        self.record['required_checks'] = [item]
+        self.reject('missing passed')
+        item.update(status='passed',receipt='Opened the supplied workbook offline')
+        self.check()
+
+    def test_downgrade_rejected(self):
+        self.manifest = g.snapshot(self.root, ['doc.txt','facts.txt'], required=['read abstract'])
+        self.manifest['version'] = 1
+        self.reject('unexpected review obligations')
+
     def test_legitimate_clarity_preserves_source_and_crlf(self):
         self.edit()
         proposed = self.check()
