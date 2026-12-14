@@ -1,5 +1,9 @@
 # Validation scope
 
+## Reader focus, 14 December 2026
+
+Two fresh AI readers reviewed the same synthetic library briefing and newsletter line. One used the instructions at commit `26fea7b` and the other tested the revised guidance on transitions and objections before the reporting instructions were clarified. Both moved a buried recommendation, questioned the success claim, distinguished Saturday visits from weekly reach, caught missing costs and preserved the deliberate fragment. The revised reader explicitly linked cost to the renewal decision. This exercise found no additional defect that only the revised reader caught. Human comprehension and time savings remain unmeasured.
+
 ## General writing check, 14 December 2026
 
 Two fresh readers received the same request for edits only where needed. One used the skill and one received the plain request. Both preserved a deliberate story fragment, identified the changed refund promise in the README example and flagged an ambiguous pronoun in a team message. The skill reader explicitly described how a customer could miss the deadline. Both found the same issues. This single, unblinded comparison of three short pieces cannot establish better judgment or time savings.

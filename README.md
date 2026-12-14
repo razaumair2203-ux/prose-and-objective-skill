@@ -11,7 +11,7 @@ I built the **Prose and Objective Skill** to help students, researchers and anyo
 ## How it works
 
 1. **Find the hook.** What makes this worth reading? Can someone seeing it for the first time tell why it matters?
-2. **Check the objective.** Does the text deliver what it promises? Find where a reader might lose the thread or where a claim needs stronger support.
+2. **Check the objective.** Does the middle follow through on the opening? Can the evidence answer a skeptical reader's strongest objection?
 3. **Examine the prose.** Review wording in context, remove repetition that adds little and preserve technical precision and your voice. Leave effective sentences alone.
 4. **Protect the revision.** Compare drafts for lost contributions, changed claims and missing qualifications. The skill proposes edits for you to approve.
 
