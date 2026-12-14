@@ -1,8 +1,21 @@
 # Prose and Objective Skill
 
-What will readers take away from your words? Is it what you meant?
+**Have you ever revised a piece of writing so many times that you lost the point you were trying to make?**
 
-Use `$prose-and-objective-skill` to review anything from one sentence to a long draft. It checks the reader's first impression, follows the purpose through the text and proposes specific changes where they help. Supply an approved version to check whether a revision lost something important. A review leaves the draft alone unless you authorize edits.
+I have. While revising my own work with language models, I watched sentences get smoother and important contributions quietly disappear. The prose improved. The argument weakened.
+
+I built the **Prose and Objective Skill** to help students, researchers and anyone revising a draft see what a reader will take away and check that it still matches what they set out to say. Use it in OpenAI Codex on anything from one sentence to a long draft. You can also adapt the instructions for another language model.
+
+[Install in Codex](#install-in-codex) | [Try it on your own writing](#try-it)
+
+## How it works
+
+1. **Find the hook.** What makes this worth reading? Can someone seeing it for the first time tell why it matters?
+2. **Check the objective.** Does the text deliver what it promises? Find where a reader might lose the thread or where a claim needs stronger support.
+3. **Examine the prose.** Review wording in context, remove repetition that adds little and preserve technical precision and your voice. Leave effective sentences alone.
+4. **Protect the revision.** Compare drafts for lost contributions, changed claims and missing qualifications. The skill proposes edits for you to approve.
+
+The workflow grew out of repeated revisions of my own writing, lessons from edits I had to undo and ideas from public review tools.
 
 ## Example
 
@@ -41,6 +54,18 @@ Give the audience, purpose and constraints when known. Include relevant evidence
 **Privacy**
 
 Before sharing confidential or unpublished work, check permissions, applicable policies and the service's data settings. Remove sensitive details or use an approved environment. Protect local snapshots and review records too.
+
+## Put it to the test
+
+Try it on a draft you know well. Give your usual prompt the same drafts and compare what each review catches or misses across several revisions.
+
+- Did it catch a lost objective or a weakened argument?
+- Did it help prevent an unnecessary or harmful rewrite?
+- Did it preserve your voice and technical vocabulary?
+- Did it make the hook clearer without exaggerating the claim?
+- Did it help you reach a draft you were happy with faster?
+
+Share a concrete win or miss in a GitHub issue using an example you can share publicly. If the skill earns a place in your workflow, give the repository a star.
 
 ## Compare two drafts
 
