@@ -1,5 +1,11 @@
 # Validation scope
 
+## General writing check, 14 December 2026
+
+Two fresh readers received the same request for edits only where needed. One used the skill and one received the plain request. Both preserved a deliberate story fragment, identified the changed refund promise in the README example and flagged an ambiguous pronoun in a team message. The skill reader explicitly described how a customer could miss the deadline. Both found the same issues. This single, unblinded comparison of three short pieces cannot establish better judgment or time savings.
+
+For a stronger comparison, use fresh varied texts with author intent and accepted versions held back for scoring. Randomize anonymous paired outputs for human readers. Record missed issues, harmful edits to sound text, lost constraints, changes in voice and actual author time through acceptance. Compare against the same model with the same request and files. Include repeat passes on already accepted text.
+
 ## 14 December 2026 - Repeat reviews
 
 The skill was renamed Prose and Objective Skill. A repeat review should reopen a settled decision only for a material reason. The test suite reproduced an earlier gap. A review receipt could survive a change from lowering error to increasing it. With a frozen named requirement the guard now rejects that stale receipt, including on older version 2 snapshots. The helper detects changed content. It cannot decide which claim is true.

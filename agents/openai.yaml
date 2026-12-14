@@ -1,4 +1,4 @@
 interface:
   display_name: "Prose and Objective Skill"
-  short_description: "Check the research hook, argument and evidence"
-  default_prompt: "Use $prose-and-objective-skill to check what readers will understand, whether the central contribution survives revision and which edits the evidence warrants."
+  short_description: "Check purpose, clarity and voice across revisions"
+  default_prompt: "Use $prose-and-objective-skill to check how this reads to my audience, what might get lost and which edits would help."

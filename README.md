@@ -1,30 +1,50 @@
 # Prose and Objective Skill
 
-Can a reader tell what you contributed, why it matters and how to check it? This Codex skill reviews research writing from a single opening paragraph to a manuscript and its companion files. Invoke it with `$prose-and-objective-skill`.
+What will readers take away from your words? Is it what you meant?
 
-The skill distinguishes necessary corrections, useful improvements, optional preferences and unresolved questions. It includes a Python helper for frozen source records, exact edit spans, evidence locators and scratch staging. The helper checks edit integrity; it cannot establish scientific truth or prose quality.
+Use `$prose-and-objective-skill` to review anything from one sentence to a long draft. It checks the reader's first impression, follows the purpose through the text and proposes specific changes where they help. Supply an approved version to check whether a revision lost something important. A review leaves the draft alone unless you authorize edits.
 
-For a paragraph, ask for the smallest useful edit. For a revision, supply the approved baseline so the reviewer can catch a lost contribution as well as an exaggerated claim. For a release, include the files a reader will receive. On repeat reviews, identify any change in meaning and stop when only stylistic alternatives remain. The optional guard can preserve identifiers and flag checks recorded against an earlier proposal.
+## Example
 
-## Install
+**Earlier wording**
 
-Clone this repository into your Codex skills directory, using the folder name `prose-and-objective-skill`. For an installation that uses `~/.codex/skills`:
+If your train was cancelled, apply by Friday for a refund.
+
+**New draft**
+
+Your refund will arrive Friday.
+
+**Review**
+
+The reader now expects payment on Friday. The revision drops the cancellation condition and turns an application deadline into a payment promise. A customer could wait and miss the deadline.
+
+**Suggested edit**
+
+Keep the earlier wording unless the policy changed. The drafts alone cannot establish the current policy.
+
+## Install in Codex
+
+For a new personal installation use the [documented skills directory](https://developers.openai.com/codex/skills/).
 
 ```sh
-git clone https://github.com/razaumair2203-ux/prose-and-objective-skill.git ~/.codex/skills/prose-and-objective-skill
+git clone https://github.com/razaumair2203-ux/prose-and-objective-skill.git "$HOME/.agents/skills/prose-and-objective-skill"
 ```
 
-Upgrading from `prose-objective-audit`? Preserve any local changes. For a Git checkout, rename the folder to `prose-and-objective-skill`, update its remote to the URL above and use `git pull --ff-only`. For a copied installation, replace the old skill with one copy of the new version. Update saved invocations.
+If Codex already discovers a working copy, update it in place. Avoid duplicate installations.
 
-The skill has no required model API or third-party Python dependencies. Its optional helper requires **Python 3.12 or later**. Reading and rebuilding PDF, Word or LaTeX documents requires the appropriate tools in your environment.
+## Try it
 
-## Use
+> Use $prose-and-objective-skill to review this for a first-time reader. What will they understand or do? Show where they might get lost. Keep my voice and propose only changes that matter.
 
-Invoke `$prose-and-objective-skill` and give it the reader, document objective, source of record and available evidence. Say whether you want proposals or applied edits. For example:
+Give the audience, purpose and constraints when known. Include relevant evidence for factual checks. In another assistant, share [SKILL.md](SKILL.md) as instructions and include the linked references needed for your task. File access and helper execution depend on the environment.
 
-> Use $prose-and-objective-skill to audit this report for a technical reader. Check the argument and numerical claims against the supplied tables. Propose exact edits, retain sound wording, and state what you could not verify.
+**Privacy**
 
-An audit request defaults to proposals. It does not authorize publication or external messages. Independent review is proportionate to the task and applicable project requirements; multiple models are not required for ordinary editing.
+Before sharing confidential or unpublished work, check permissions, applicable policies and the service's data settings. Remove sensitive details or use an approved environment. Protect local snapshots and review records too.
+
+## Optional file checks
+
+The Python 3.12+ helper checks source versions, exact edit locations and evidence references. It can catch a stale proposal. It cannot judge whether a sentence is true or effective. The small comparisons in [VALIDATION.md](VALIDATION.md) establish no general advantage over plain prompting or measured time savings.
 
 Read [SKILL.md](SKILL.md) for the workflow and [the record contract](references/records.md) before using the helper. Run the following from the document's project root, replacing `SKILL_DIR` with this repository's absolute path:
 
@@ -42,16 +62,10 @@ Write the review record after actually reading the material. Do not auto-fill re
 python -B -m unittest discover -s tests -v
 ```
 
-The tests cover source/evidence binding, exact replacements, overlapping edits, generated inputs, rollback, path checks, supported corrections and context-sensitive token checks. They include sound controls and known limits. See [VALIDATION.md](VALIDATION.md) for the release evidence and its scope.
+The tests cover source/evidence binding, exact replacements, overlapping edits, generated inputs, rollback, path checks, supported corrections and context-sensitive token checks. They include sound controls and known limits.
 
-Paragraph inventories support CR, LF and CRLF, including mixed endings and blank separator lines, without normalizing source bytes or edit offsets. If an older snapshot groups the source differently, regenerate it and genuinely re-attest the new units. The root name `staged_manifest.json` is reserved for staging metadata (case-insensitively); a nested file with that basename remains allowed. See the record contract for compatibility and parser limits.
+See the [record contract](references/records.md) for parser limits and [validation notes](VALIDATION.md) for test scope. Automated checks cannot establish meaning, audience comprehension or editorial superiority.
 
-[Synthetic prose cases](tests/fixtures/prose-review-cases.md) and their [separate author notes](tests/fixtures/prose-review-notes.md) support manual editorial regression checks. Withhold the notes until a reader's report is frozen; alternate evidence-supported wording is acceptable. These are now public maintenance fixtures, not a hidden benchmark. The unit suite does not automatically judge their semantics. [Scope development cases](tests/fixtures/scope-development-cases.md) exercise comparison, fitting and aggregate claims with sound controls. Future independent holdout evaluations need fresh examples, not this answer-bearing corpus.
+## License
 
-Token checks read edits in complete document context. They catch a unit-only `ms` → `s` change in `12 ms` and removal of a contraction suffix. Capitalization and apostrophe typography alone do not change strength tokens. Reordered qualifiers still require explicit scope review; an honestly assessed meaning-preserving reorder does not need scientific evidence solely because its token order changed.
-
-These checks remain incomplete heuristics. A false meaning or support assessment can pass. Native rendering, audience comprehension, factual support and scientific validity require real inspection and judgment. No test count or reviewer verdict establishes optimality, editorial superiority, publication readiness or acceptance.
-
-## Revision history
-
-[Validation notes](VALIDATION.md) record the evidence and limits for each revision. The [commit history](https://github.com/razaumair2203-ux/prose-and-objective-skill/commits/main/) preserves the exact changes.
+[MIT](LICENSE)
