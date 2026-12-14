@@ -47,6 +47,30 @@ class GuardTests(unittest.TestCase):
         with self.assertRaisesRegex(g.Invalid, fragment):
             self.check()
 
+    def test_trace_remaining_footer_cannot_mask_loss(self):
+        row = g.trace('Use Atlas for free. Footer Atlas', 'Footer Atlas', ['Atlas'])['contexts'][0]
+        self.assertEqual(row['counts'], [2, 1])
+        self.assertEqual(row['earlier'][0]['offset'], 4)
+
+    def test_trace_change_with_equal_counts(self):
+        row = g.trace('May apply by Friday', 'Will receive on Friday', ['Friday'])['contexts'][0]
+        self.assertEqual(row['counts'], [1, 1])
+        self.assertEqual(row['current'][0]['left'], 'Will receive on ')
+
+    def test_trace_unchanged_and_missing(self):
+        s = 'A+B on Friday'
+        result = g.trace(s, s, ['A+B'])
+        self.assertFalse(result['meaning_verified'])
+        self.assertEqual(result['contexts'][0]['earlier'], [])
+        with self.assertRaises(g.Invalid):
+            g.trace(s, s, ['AAAB'])
+
+    def test_trace_duplicate_contexts(self):
+        s = ' ' * 90 + 'Atlas' + ' ' * 90
+        row = g.trace(s*2, s, ['Atlas'])['contexts'][0]
+        self.assertEqual(len(row['earlier']), 1)
+        self.assertFalse(row['current'])
+
     def test_sound_text_empty_edits_valid(self):
         self.assertEqual(self.check()['doc.txt'],self.source)
 

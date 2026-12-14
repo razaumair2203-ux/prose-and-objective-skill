@@ -42,6 +42,10 @@ Give the audience, purpose and constraints when known. Include relevant evidence
 
 Before sharing confidential or unpublished work, check permissions, applicable policies and the service's data settings. Remove sensitive details or use an approved environment. Protect local snapshots and review records too.
 
+## Compare two drafts
+
+A word search finds "Friday" in both versions above. The optional trace command shows the changed words around it, even when the count stays the same. It also surfaces a lost mention when the same name survives elsewhere. [Try the comparison](references/records.md#compare-revisions-without-a-review-record) on two local text files. The reviewer still has to decide what the change means.
+
 ## Optional file checks
 
 The Python 3.12+ helper checks source versions, exact edit locations and evidence references. It can catch a stale proposal. It cannot judge whether a sentence is true or effective. The small comparisons in [VALIDATION.md](VALIDATION.md) establish no general advantage over plain prompting or measured time savings.

@@ -76,3 +76,13 @@ Each evidence entry is an object with `source`, `sha256`, one-based inclusive `l
 `stage` checks the whole record before creating any output, refuses an existing directory, maintains relative paths and verifies the staged manifest. It rejects edits to generated files declared by the caller or marked by a conventional generated-file header. Staging preserves original bytes outside the changed spans. It does not run compilers, edit rich formats, enforce journal limits, discover all derived copies or apply approved changes to originals. Use the actual project workflow for those actions and preserve its evidence separately.
 
 The root path `staged_manifest.json` is reserved for the staged manifest (case-insensitively, for portable staging). A file or directory at that root name is refused before staging creates output. A nested path such as `notes/staged_manifest.json` does not collide and remains permitted.
+
+## Compare revisions without a review record
+
+Run in the project with two UTF-8 text files. Choose distinctive words from the approved version.
+
+```sh
+python SKILL_DIR/scripts/audit_guard.py trace --root . approved.txt draft.txt "Friday" "refund"
+```
+
+This read-only command reports exact case-sensitive counts and unmatched contexts on each side, with zero-based character offsets and up to 80 characters either side. Identical contexts cancel in pairs. A missing baseline term raises an error. A successful run means only that comparison ran. Formatting can cause noise. A paraphrase can preserve meaning and a change outside the window can reverse it. Review the underlying passages. Keep the output private.

@@ -33,6 +33,8 @@ Check references, word choice, emphasis, rhythm and transitions in context. Pres
 
 Reread changed passages with their neighbors. Compare what a reader would now take away with the original objective. Check that edits work together under the requested length and format. Flag any important loss.
 
+For a consequential revision, reconstruct the reader's takeaway from the new text alone before comparing versions. For each essential promise, locate the words that still deliver it and the condition that limits it. Test a concrete misreading. Could someone following the revision take a different action or believe a stronger claim? A name surviving in a footer proves little. For scattered repeated terms in UTF-8 drafts, use the [trace command](references/records.md) to find changed contexts. Check paraphrases and meaning yourself.
+
 On repeat passes compare the approved baseline, current version and supporting material. Identify any lost promise, result, qualification or resource. A newer timestamp alone cannot establish approval. If the baseline is uncertain, pause dependent edits and continue independent checks. Reopen settled wording only for a concrete defect, changed objective or new evidence. Stop when only taste remains.
 
 For substantial file edits, preserve originals, edit authoritative sources and verify rebuilt outputs. Use the [record contract](references/records.md) and optional `scripts/audit_guard.py` for exact source tracking. For independent audits or comparisons use [independent review practice](references/independent-review.md).

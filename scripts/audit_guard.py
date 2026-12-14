@@ -322,9 +322,39 @@ def stage(root, manifest, proposed, out):
             shutil.rmtree(temporary)
 
 
+def trace(before, after, terms):
+    """Show changed contexts even if the protected words still occur."""
+    def hits(source, term):
+        for match in re.finditer(re.escape(term), source):
+            start, end = match.span()
+            yield (source[max(0, start-80):start], source[end:end+80]), start
+
+    def unmatched(rows, other):
+        remaining = Counter(key for key, _ in other)
+        for key, offset in rows:
+            if remaining[key]:
+                remaining[key] -= 1
+            else:
+                yield dict(offset=offset, left=key[0], right=key[1])
+
+    changes = []
+    for term in dict.fromkeys(terms):
+        require(nonempty(term), 'empty trace term')
+        old, new = list(hits(before, term)), list(hits(after, term))
+        require(old, 'trace term absent from baseline: ' + term)
+        changes.append(dict(term=term, counts=[len(old), len(new)],
+                            earlier=list(unmatched(old, new)), current=list(unmatched(new, old))))
+    return dict(contexts=changes, meaning_verified=False)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='cmd', required=True)
+    compare = sub.add_parser('trace', help='Compare exact terms in two UTF-8 drafts')
+    compare.add_argument('--root', required=True, type=Path)
+    compare.add_argument('earlier')
+    compare.add_argument('current')
+    compare.add_argument('terms', nargs='+')
     snap = sub.add_parser('snapshot')
     snap.add_argument('--root', required=True, type=Path)
     snap.add_argument('--files', required=True, nargs='+')
@@ -346,6 +376,10 @@ def main():
     args = parser.parse_args()
     try:
         root = args.root.resolve(strict=True)
+        if args.cmd == 'trace':
+            print(json.dumps(trace(text(scoped(root, args.earlier)),
+                                   text(scoped(root, args.current)), args.terms)))
+            return 0
         if args.cmd == 'snapshot':
             data = snapshot(root, args.files, args.artifacts, args.generated, args.evidence,
                             keep=args.keep, required=args.require_check)
