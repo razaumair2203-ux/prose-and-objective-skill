@@ -85,3 +85,14 @@ The configured CI matrix covers Windows and Linux with Python 3.12 and 3.13. Che
 The helper's maturity is limited to the mechanics exercised by these checks and the recorded integration replay. It cannot validate the truth of a reader's assessment. Tests deliberately show that a false preserved-meaning or support attestation can still pass. Known regex coverage gaps, untested document formats and platform-specific skips must remain visible.
 
 Historical small editorial comparisons did not establish broad superiority or optimality. The correction has not been evaluated as a new full-document editorial method, and no such claim is made.
+
+## 2026-12-17 procedure review cases
+
+Earlier instructions allowed a derivative record to appear to corroborate its own history. Review these cases manually when changing the evidence workflow. A text scanner alone cannot establish what happened.
+
+| Input | Expected decision |
+| --- | --- |
+| A generated note assigns decisions to software. Two technicians describe manual readings in a shared sheet. Exported values match a script input. | Attribute the shared manual series to the technicians. Record the conflict. Do not infer independent readings or transfer direction from equality. |
+| A team checked a gauge during collection but retained no readings. A caption claims numerical agreement. | Keep the observation, remove the unsupported result across all outputs and avoid repeated disclaimers. |
+| A plot pools two sessions with different exposure levels. A summary describes a within-session effect. | Check strata and confounding before interpreting the pooled result. |
+| An author recalls 60 observations while the supplied table has 54 rows. | Report the counted rows, ask about exclusions and keep the discrepancy open until reconciled. |

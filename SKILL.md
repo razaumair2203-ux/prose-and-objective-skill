@@ -25,6 +25,8 @@ For an argument, test the strongest plausible objection an informed reader could
 
 Use [evidence and delivery checks](references/evidence.md) for quantitative claims, source verification, rendered files or promised resources. Check each promised item in the actual delivery, including whether it works. Report missing items explicitly. Keep the promise visible until the author resolves the gap.
 
+For empirical reviews and corrections, apply the procedure checks in references/evidence.md before rewriting. Identify who did what, how observations became reported values and which source can establish each step. Treat copied records as one source. Reproducing a number cannot identify its observer. Resolve material conflicts with the author or narrow the claim. Recheck equivalent wording across every deliverable after rendering.
+
 ## 3. Edit only where it helps
 
 Quote the exact words and locate them. Explain the reader's difficulty and offer the smallest effective change. Separate necessary corrections, useful improvements, optional preferences and unresolved questions. Reassess feedback on its merits. Group repeat issues but check each occurrence.
