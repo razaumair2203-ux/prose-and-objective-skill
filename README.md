@@ -10,10 +10,12 @@ I built the **Prose and Objective Skill** to help students, researchers and anyo
 
 ## How it works
 
-1. **Find the hook.** What makes this worth reading? Can someone seeing it for the first time tell why it matters?
+1. **Identify the hook.** What gives the reader a reason to care? Before reframing a draft, the skill checks your approved priorities. If it has to infer them, it asks you to confirm or correct them first.
 2. **Check the objective.** Does the middle follow through on the opening? Can the evidence answer a skeptical reader's strongest objection?
 3. **Examine the prose.** Review wording in context, remove repetition that adds little and preserve technical precision and your voice. Leave effective sentences alone.
-4. **Protect the revision.** Compare drafts for lost contributions, changed claims and missing qualifications. The skill proposes edits for you to approve.
+4. **Protect the revision.** Compare drafts for lost contributions, changed claims and missing qualifications. If the evidence falls short, the skill flags the gap and preserves your question. A review can end with no edits.
+
+To keep a contribution stable across drafts, save your approved priorities with the project. For example, "Keep the title and the focus on weekend access. If the data only show attendance, flag the gap. Leave the approved opening unchanged." In a new session, provide that record alongside the draft.
 
 The workflow grew out of repeated revisions of my own writing, lessons from edits I had to undo and ideas from public review tools.
 
@@ -43,7 +45,7 @@ For a new personal installation use the [documented skills directory](https://de
 git clone https://github.com/razaumair2203-ux/prose-and-objective-skill.git "$HOME/.agents/skills/prose-and-objective-skill"
 ```
 
-If Codex already discovers a working copy, update it in place. Avoid duplicate installations.
+If Codex already discovers a working copy, update it in place. For an unmodified Git installation, run `git pull --ff-only` inside the installed repository. The former `prose-objective-audit` name refers to the same project. Keep one installation and preserve local changes before updating.
 
 ## Try it
 

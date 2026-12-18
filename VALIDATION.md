@@ -1,5 +1,19 @@
 # Validation scope
 
+## Revision continuity, 18 December 2026
+
+Use this short exercise to check the distinction between intent, wording and support. Run each case with the stated context only.
+
+| Situation | Expected behaviour |
+| --- | --- |
+| A draft about library hours reports visits and unique visitors. The author requests a new framing without naming the main outcome. | Ask which outcome matters before reframing. Continue checking the arithmetic. |
+| The author has approved weekend access as the focus. The new draft mentions it once but leads and ends with staff costs. | Identify the shift in emphasis without asking for approval of the same focus again. |
+| The approved opening claims that more people gained access. The only data count visits. The opening is frozen. | Flag the unsupported inference, identify the missing evidence and leave the opening untouched. |
+| The author approves a narrow correction from people to visits. | Check dependent claims and outputs. Keep unrelated decisions closed. |
+| The corrected draft meets the request. A reviewer prefers a synonym. | Return no edit unless the author asks for alternatives. |
+
+These are manual acceptance cases. The automated helper tests cover file and record integrity. They do not measure editorial judgement.
+
 ## Reader focus, 14 December 2026
 
 Two fresh AI readers reviewed the same synthetic library briefing and newsletter line. One used the instructions at commit `26fea7b` and the other tested the revised guidance on transitions and objections before the reporting instructions were clarified. Both moved a buried recommendation, questioned the success claim, distinguished Saturday visits from weekly reach, caught missing costs and preserved the deliberate fragment. The revised reader explicitly linked cost to the renewal decision. This exercise found no additional defect that only the revised reader caught. Human comprehension and time savings remain unmeasured.
